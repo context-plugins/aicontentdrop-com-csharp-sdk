@@ -1,27 +1,17 @@
-using System;
-using System.Text.Json.Serialization;
-using AicontentdropCom.Core.Enum;
-
 namespace AicontentdropCom.Servers;
 
-[JsonConverter(typeof(StringEnumConverter<ServerEnvironment>))]
-public sealed class ServerEnvironment : ClosedStringEnum<ServerEnvironment>
+public enum ServerEnvironment
 {
-    private ServerEnvironment(string value) : base(value)
-    {
-    }
-
     /// <summary>
     /// Production
     /// </summary>
-    public static readonly ServerEnvironment Production = new("production");
+    Production,
+}
 
-    public static ServerEnvironment Default() => Production;
-
-    internal TResult Match<TResult>(Func<TResult> onProduction) =>
-        this switch
-        {
-            _ when this == Production => onProduction(),
-            _ => throw new InvalidOperationException($"{nameof(ServerEnvironment)} holds no known value.")
-        };
+public static class ServerEnvironmentExtensions
+{
+    extension(ServerEnvironment)
+    {
+        public static ServerEnvironment Default() => ServerEnvironment.Production;
+    }
 }
