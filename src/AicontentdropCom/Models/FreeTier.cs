@@ -24,8 +24,9 @@ public record FreeTier
     /// <summary>
     /// Granted once, on email confirmation, and stamped so it cannot be replayed.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("allocation")]
-    public string Allocation { get; } = "one_time";
+    public string Allocation { get; private init; } = "one_time";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("renews")]

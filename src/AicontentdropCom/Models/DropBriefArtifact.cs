@@ -15,8 +15,9 @@ namespace AicontentdropCom.Models;
 /// </summary>
 public record DropBriefArtifact
 {
+    [JsonInclude]
     [JsonPropertyName("id")]
-    public string Id { get; } = "current";
+    public string Id { get; private init; } = "current";
 
     /// <summary>
     /// What is being made, for what, how long, on which recipe. Every field is optional: a brief is filled in as it is settled. <c>reference_class</c> and <c>reference_facts</c> are settings, not questions: send the <c>facts</c> POST /v1/engine/analyze answered to skip the drop's own reading step, which otherwise copies that reading, or waits for it while a long clip is still being read; send a class to choose it yourself.

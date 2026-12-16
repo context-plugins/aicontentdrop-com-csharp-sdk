@@ -11,6 +11,7 @@ Accessor: `client.ModelsApi` · Source: `src/AicontentdropCom/Api/ModelsApi.cs` 
 - **Signature**: `EstimateCostBatch(EstimateCostBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `V1ModelsCostResponseEstimateCostBatch`
+- **Result**: `Task<ApiResult<V1ModelsCostResponseEstimateCostBatch, EstimateCostBatchError>> EstimateCostBatchAsResult(EstimateCostBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EstimateCostBatchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.ModelsApi` · Source: `src/AicontentdropCom/Api/ModelsApi.cs` 
   - required: `Id`
 - **Query params (wire ← C#)**: `quantity` ← `Quantity`
 - **Returns**: `V1ModelsCostResponse`
+- **Result**: `Task<ApiResult<V1ModelsCostResponse, EstimateModelCostError>> EstimateModelCostAsResult(EstimateModelCostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EstimateModelCostError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.ModelsApi` · Source: `src/AicontentdropCom/Api/ModelsApi.cs` 
 - **Signature**: `ListModels(ListModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `type` ← `Type`, `max_credits` ← `MaxCredits`
 - **Returns**: `V1ModelsResponse`
+- **Result**: `Task<ApiResult<V1ModelsResponse, ListModelsError>> ListModelsAsResult(ListModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListModelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +61,7 @@ Accessor: `client.ModelsApi` · Source: `src/AicontentdropCom/Api/ModelsApi.cs` 
 
 - **Signature**: `ListPlans(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `Plans`
+- **Result**: `Task<ApiResult<Plans, ListPlansError>> ListPlansAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPlansError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

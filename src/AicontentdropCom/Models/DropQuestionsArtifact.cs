@@ -12,8 +12,9 @@ namespace AicontentdropCom.Models;
 /// </summary>
 public record DropQuestionsArtifact
 {
+    [JsonInclude]
     [JsonPropertyName("id")]
-    public string Id { get; } = "current";
+    public string Id { get; private init; } = "current";
 
     [JsonPropertyName("questions")]
     public required IReadOnlyList<DropQuestion> Questions

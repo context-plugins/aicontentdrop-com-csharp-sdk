@@ -11,6 +11,7 @@ Accessor: `client.Account` · Source: `src/AicontentdropCom/Api/Account.cs` · 4
 - **Signature**: `ClaimAgentToken(ClaimAgentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `AgentTokenClaim`
+- **Result**: `Task<ApiResult<AgentTokenClaim, ClaimAgentTokenError>> ClaimAgentTokenAsResult(ClaimAgentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ClaimAgentTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Account` · Source: `src/AicontentdropCom/Api/Account.cs` · 4
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetAccount(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `V1MeResponse`
+- **Result**: `Task<ApiResult<V1MeResponse, GetAccountError>> GetAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.Account` · Source: `src/AicontentdropCom/Api/Account.cs` · 4
 
 - **Signature**: `RegisterAgent(RegisterAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AgentRegistration`
+- **Result**: `Task<ApiResult<AgentRegistration, RegisterAgentError>> RegisterAgentAsResult(RegisterAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterAgentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -56,6 +59,7 @@ Accessor: `client.Account` · Source: `src/AicontentdropCom/Api/Account.cs` · 4
 - **Signature**: `RevokeAgentToken(RevokeAgentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `AgentAuthRevokeResponse`
+- **Result**: `Task<ApiResult<AgentAuthRevokeResponse, RevokeAgentTokenError>> RevokeAgentTokenAsResult(RevokeAgentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeAgentTokenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

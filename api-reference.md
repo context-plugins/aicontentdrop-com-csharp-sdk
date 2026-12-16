@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,33 @@ catch (ApiException<ClaimAgentTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.ClaimAgentTokenAsResult(new ClaimAgentTokenRequest
+{
+    Body = new AgentAuthClaimRequest { ClientId = "some example string", ClientSecret = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentTokenClaim
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +97,8 @@ catch (ApiException<ClaimAgentTokenError> ex)
 **OnSuccess**: <code>[AgentTokenClaim](src/AicontentdropCom/Models/AgentTokenClaim.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ClaimAgentTokenError](src/AicontentdropCom/Errors/ClaimAgentTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentTokenClaim, ClaimAgentTokenError&gt;&gt; ClaimAgentTokenAsResult(ClaimAgentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +147,30 @@ catch (ApiException<GetAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.GetAccountAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1MeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -126,6 +179,8 @@ catch (ApiException<GetAccountError> ex)
 **OnSuccess**: <code>[V1MeResponse](src/AicontentdropCom/Models/V1MeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[GetAccountError](src/AicontentdropCom/Errors/GetAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1MeResponse, GetAccountError&gt;&gt; GetAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -174,6 +229,30 @@ catch (ApiException<RegisterAgentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.RegisterAgentAsResult(new RegisterAgentRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentRegistration
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -192,6 +271,8 @@ catch (ApiException<RegisterAgentError> ex)
 **OnSuccess**: <code>[AgentRegistration](src/AicontentdropCom/Models/AgentRegistration.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[RegisterAgentError](src/AicontentdropCom/Errors/RegisterAgentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentRegistration, RegisterAgentError&gt;&gt; RegisterAgentAsResult(RegisterAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -243,6 +324,33 @@ catch (ApiException<RevokeAgentTokenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.RevokeAgentTokenAsResult(new RevokeAgentTokenRequest
+{
+    Body = new AgentAuthRevokeRequest { Token = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentAuthRevokeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -261,6 +369,8 @@ catch (ApiException<RevokeAgentTokenError> ex)
 **OnSuccess**: <code>[AgentAuthRevokeResponse](src/AicontentdropCom/Models/AgentAuthRevokeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[RevokeAgentTokenError](src/AicontentdropCom/Errors/RevokeAgentTokenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentAuthRevokeResponse, RevokeAgentTokenError&gt;&gt; RevokeAgentTokenAsResult(RevokeAgentTokenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -316,6 +426,33 @@ catch (ApiException<InitiateSignupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AuthenticationApi.InitiateSignupAsResult(new InitiateSignupRequest
+{
+    Body = new V1AuthRegisterRequest { Email = "person@example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SignupInitiated
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -334,6 +471,8 @@ catch (ApiException<InitiateSignupError> ex)
 **OnSuccess**: <code>[SignupInitiated](src/AicontentdropCom/Models/SignupInitiated.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[InitiateSignupError](src/AicontentdropCom/Errors/InitiateSignupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SignupInitiated, InitiateSignupError&gt;&gt; InitiateSignupAsResult(InitiateSignupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -393,6 +532,33 @@ catch (ApiException<RunBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Batch.RunBatchAsResult(new RunBatchRequest
+{
+    Body = new V1BatchRequest { Operations = [new Operation { Path = "some example string" }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1BatchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -411,6 +577,8 @@ catch (ApiException<RunBatchError> ex)
 **OnSuccess**: <code>[V1BatchResponse](src/AicontentdropCom/Models/V1BatchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[RunBatchError](src/AicontentdropCom/Errors/RunBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1BatchResponse, RunBatchError&gt;&gt; RunBatchAsResult(RunBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -466,6 +634,33 @@ catch (ApiException<AskNaturalLanguageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Discovery.AskNaturalLanguageAsResult(new AskNaturalLanguageRequest
+{
+    Body = new AskRequest { Query = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -484,6 +679,8 @@ catch (ApiException<AskNaturalLanguageError> ex)
 **OnSuccess**: <code>[AskResponse](src/AicontentdropCom/Models/AskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[AskNaturalLanguageError](src/AicontentdropCom/Errors/AskNaturalLanguageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AskResponse, AskNaturalLanguageError&gt;&gt; AskNaturalLanguageAsResult(AskNaturalLanguageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -535,6 +732,33 @@ catch (ApiException<AskNaturalLanguageGetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Discovery.AskNaturalLanguageGetAsResult(new AskNaturalLanguageGetRequest
+{
+    Query = "which video models cost under 15 credits?",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -553,6 +777,8 @@ catch (ApiException<AskNaturalLanguageGetError> ex)
 **OnSuccess**: <code>[AskResponse](src/AicontentdropCom/Models/AskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[AskNaturalLanguageGetError](src/AicontentdropCom/Errors/AskNaturalLanguageGetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AskResponse, AskNaturalLanguageGetError&gt;&gt; AskNaturalLanguageGetAsResult(AskNaturalLanguageGetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -601,6 +827,30 @@ catch (ApiException<GetAgentSkillsIndexError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Discovery.GetAgentSkillsIndexAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentSkillsIndex
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -609,6 +859,8 @@ catch (ApiException<GetAgentSkillsIndexError> ex)
 **OnSuccess**: <code>[AgentSkillsIndex](src/AicontentdropCom/Models/AgentSkillsIndex.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[GetAgentSkillsIndexError](src/AicontentdropCom/Errors/GetAgentSkillsIndexError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentSkillsIndex, GetAgentSkillsIndexError&gt;&gt; GetAgentSkillsIndexAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -657,6 +909,30 @@ catch (ApiException<GetApiIndexError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Discovery.GetApiIndexAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -665,6 +941,8 @@ catch (ApiException<GetApiIndexError> ex)
 **OnSuccess**: <code>[V1Response](src/AicontentdropCom/Models/V1Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[GetApiIndexError](src/AicontentdropCom/Errors/GetApiIndexError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1Response, GetApiIndexError&gt;&gt; GetApiIndexAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -722,6 +1000,35 @@ catch (ApiException<ActOnDropArtifactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.ActOnDropArtifactAsResult(new ActOnDropArtifactRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ActionId = "some example string",
+    Body = new V1EngineRunsActionsRequest { ArtifactId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropActionTaken
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -740,6 +1047,8 @@ catch (ApiException<ActOnDropArtifactError> ex)
 **OnSuccess**: <code>[DropActionTaken](src/AicontentdropCom/Models/DropActionTaken.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ActOnDropArtifactError](src/AicontentdropCom/Errors/ActOnDropArtifactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropActionTaken, ActOnDropArtifactError&gt;&gt; ActOnDropArtifactAsResult(ActOnDropArtifactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -793,6 +1102,35 @@ catch (ApiException<AnalyzeReferenceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.AnalyzeReferenceAsResult(new AnalyzeReferenceRequest
+{
+    XAcdReferenceWaitMs = 25000,
+    File = Array.Empty<byte>(),
+    Rights = "{\"basis\":\"own_work\",\"confirmed\":true}",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReferenceReady
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV1EngineAnalyzeResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type V1EngineAnalyzeResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -811,6 +1149,8 @@ catch (ApiException<AnalyzeReferenceError> ex)
 **OnSuccess**: <code>[ReferenceReady](src/AicontentdropCom/Models/ReferenceReady.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[AnalyzeReferenceError](src/AicontentdropCom/Errors/AnalyzeReferenceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReferenceReady, AnalyzeReferenceError&gt;&gt; AnalyzeReferenceAsResult(AnalyzeReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -866,6 +1206,37 @@ catch (ApiException<AnswerDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.AnswerDropAsResult(new AnswerDropRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new V1EngineRunsAnswerRequest
+    {
+        Answers = new Dictionary<string, string> { ["key"] = "some example string" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropRunEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -884,6 +1255,8 @@ catch (ApiException<AnswerDropError> ex)
 **OnSuccess**: <code>[DropRunEnvelope](src/AicontentdropCom/Models/DropRunEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[AnswerDropError](src/AicontentdropCom/Errors/AnswerDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropRunEnvelope, AnswerDropError&gt;&gt; AnswerDropAsResult(AnswerDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -940,6 +1313,38 @@ catch (ApiException<ApproveDropSpendError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.ApproveDropSpendAsResult(new ApproveDropSpendRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new V1EngineRunsApproveRequest
+    {
+        TaskId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        QuoteId = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropApproved
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -958,6 +1363,8 @@ catch (ApiException<ApproveDropSpendError> ex)
 **OnSuccess**: <code>[DropApproved](src/AicontentdropCom/Models/DropApproved.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ApproveDropSpendError](src/AicontentdropCom/Errors/ApproveDropSpendError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropApproved, ApproveDropSpendError&gt;&gt; ApproveDropSpendAsResult(ApproveDropSpendRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1010,6 +1417,34 @@ catch (ApiException<AskDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.AskDropAsResult(new AskDropRequest
+{
+    XAcdWaitMs = 40000,
+    Body = new V1EngineChatRequest { Message = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropTurn
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1028,6 +1463,8 @@ catch (ApiException<AskDropError> ex)
 **OnSuccess**: <code>[DropTurn](src/AicontentdropCom/Models/DropTurn.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[AskDropError](src/AicontentdropCom/Errors/AskDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropTurn, AskDropError&gt;&gt; AskDropAsResult(AskDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1081,6 +1518,35 @@ catch (ApiException<CreateReferenceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.CreateReferenceAsResult(new CreateReferenceRequest
+{
+    XAcdReferenceWaitMs = 25000,
+    File = Array.Empty<byte>(),
+    Rights = "{\"basis\":\"own_work\",\"confirmed\":true}",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReferenceReady
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV1EngineReferencesResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type V1EngineReferencesResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1099,6 +1565,8 @@ catch (ApiException<CreateReferenceError> ex)
 **OnSuccess**: <code>[ReferenceReady](src/AicontentdropCom/Models/ReferenceReady.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[CreateReferenceError](src/AicontentdropCom/Errors/CreateReferenceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReferenceReady, CreateReferenceError&gt;&gt; CreateReferenceAsResult(CreateReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1150,6 +1618,33 @@ catch (ApiException<DeleteDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.DeleteDropAsResult(new DeleteDropRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropDeleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1168,6 +1663,8 @@ catch (ApiException<DeleteDropError> ex)
 **OnSuccess**: <code>[DropDeleted](src/AicontentdropCom/Models/DropDeleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[DeleteDropError](src/AicontentdropCom/Errors/DeleteDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropDeleted, DeleteDropError&gt;&gt; DeleteDropAsResult(DeleteDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1219,6 +1716,33 @@ catch (ApiException<GetDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.GetDropAsResult(new GetDropRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1237,6 +1761,8 @@ catch (ApiException<GetDropError> ex)
 **OnSuccess**: <code>[DropDetail](src/AicontentdropCom/Models/DropDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[GetDropError](src/AicontentdropCom/Errors/GetDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropDetail, GetDropError&gt;&gt; GetDropAsResult(GetDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1288,6 +1814,33 @@ catch (ApiException<GetReferenceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.GetReferenceAsResult(new GetReferenceRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReferenceRead
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1306,6 +1859,8 @@ catch (ApiException<GetReferenceError> ex)
 **OnSuccess**: <code>[ReferenceRead](src/AicontentdropCom/Models/ReferenceRead.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[GetReferenceError](src/AicontentdropCom/Errors/GetReferenceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReferenceRead, GetReferenceError&gt;&gt; GetReferenceAsResult(GetReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1358,6 +1913,34 @@ catch (ApiException<InterjectDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.InterjectDropAsResult(new InterjectDropRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new V1EngineRunsInterjectRequest { Text = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropRunEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1376,6 +1959,8 @@ catch (ApiException<InterjectDropError> ex)
 **OnSuccess**: <code>[DropRunEnvelope](src/AicontentdropCom/Models/DropRunEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[InterjectDropError](src/AicontentdropCom/Errors/InterjectDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropRunEnvelope, InterjectDropError&gt;&gt; InterjectDropAsResult(InterjectDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1424,6 +2009,30 @@ catch (ApiException<ListDropsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.ListDropsAsResult(new ListDropsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1442,6 +2051,8 @@ catch (ApiException<ListDropsError> ex)
 **OnSuccess**: <code>[DropList](src/AicontentdropCom/Models/DropList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ListDropsError](src/AicontentdropCom/Errors/ListDropsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropList, ListDropsError&gt;&gt; ListDropsAsResult(ListDropsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1490,6 +2101,30 @@ catch (ApiException<ListLanesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.ListLanesAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropLanes
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1498,6 +2133,8 @@ catch (ApiException<ListLanesError> ex)
 **OnSuccess**: <code>[DropLanes](src/AicontentdropCom/Models/DropLanes.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ListLanesError](src/AicontentdropCom/Errors/ListLanesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropLanes, ListLanesError&gt;&gt; ListLanesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1549,6 +2186,33 @@ catch (ApiException<ProposeDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.ProposeDropAsResult(new ProposeDropRequest
+{
+    Body = new V1EngineRunsProposeRequest { Url = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropProposal
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1567,6 +2231,8 @@ catch (ApiException<ProposeDropError> ex)
 **OnSuccess**: <code>[DropProposal](src/AicontentdropCom/Models/DropProposal.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ProposeDropError](src/AicontentdropCom/Errors/ProposeDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropProposal, ProposeDropError&gt;&gt; ProposeDropAsResult(ProposeDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1619,6 +2285,34 @@ catch (ApiException<SetReferenceClassError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.SetReferenceClassAsResult(new SetReferenceClassRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new V1EngineRunsReferenceClassRequest { ReferenceClass = ReferenceClass.CelAnime },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropRunEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1637,6 +2331,8 @@ catch (ApiException<SetReferenceClassError> ex)
 **OnSuccess**: <code>[DropRunEnvelope](src/AicontentdropCom/Models/DropRunEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[SetReferenceClassError](src/AicontentdropCom/Errors/SetReferenceClassError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropRunEnvelope, SetReferenceClassError&gt;&gt; SetReferenceClassAsResult(SetReferenceClassRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1688,6 +2384,33 @@ catch (ApiException<ShareDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.ShareDropAsResult(new ShareDropRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropShare
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1706,6 +2429,8 @@ catch (ApiException<ShareDropError> ex)
 **OnSuccess**: <code>[DropShare](src/AicontentdropCom/Models/DropShare.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ShareDropError](src/AicontentdropCom/Errors/ShareDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropShare, ShareDropError&gt;&gt; ShareDropAsResult(ShareDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1757,6 +2482,33 @@ catch (ApiException<StartDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.StartDropAsResult(new StartDropRequest
+{
+    Body = new V1EngineRunsRequest { Goal = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropRunEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1775,6 +2527,8 @@ catch (ApiException<StartDropError> ex)
 **OnSuccess**: <code>[DropRunEnvelope](src/AicontentdropCom/Models/DropRunEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[StartDropError](src/AicontentdropCom/Errors/StartDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropRunEnvelope, StartDropError&gt;&gt; StartDropAsResult(StartDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1826,6 +2580,33 @@ catch (ApiException<StopDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.StopDropAsResult(new StopDropRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropRunEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1844,6 +2625,8 @@ catch (ApiException<StopDropError> ex)
 **OnSuccess**: <code>[DropRunEnvelope](src/AicontentdropCom/Models/DropRunEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[StopDropError](src/AicontentdropCom/Errors/StopDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropRunEnvelope, StopDropError&gt;&gt; StopDropAsResult(StopDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1895,6 +2678,33 @@ catch (ApiException<UnshareDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.UnshareDropAsResult(new UnshareDropRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropDeleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1913,6 +2723,8 @@ catch (ApiException<UnshareDropError> ex)
 **OnSuccess**: <code>[DropDeleted](src/AicontentdropCom/Models/DropDeleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[UnshareDropError](src/AicontentdropCom/Errors/UnshareDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropDeleted, UnshareDropError&gt;&gt; UnshareDropAsResult(UnshareDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1965,6 +2777,34 @@ catch (ApiException<UpdateDropError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Drops.UpdateDropAsResult(new UpdateDropRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new V1EngineRunsRequestUpdateDrop { Revision = 1 },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DropRunEnvelope
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDropError(out var payload))
+    {
+        // TODO: Handle 'payload' of type DropError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1983,6 +2823,8 @@ catch (ApiException<UpdateDropError> ex)
 **OnSuccess**: <code>[DropRunEnvelope](src/AicontentdropCom/Models/DropRunEnvelope.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[UpdateDropError](src/AicontentdropCom/Errors/UpdateDropError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DropRunEnvelope, UpdateDropError&gt;&gt; UpdateDropAsResult(UpdateDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2038,6 +2880,33 @@ catch (ApiException<EstimateCostBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ModelsApi.EstimateCostBatchAsResult(new EstimateCostBatchRequest
+{
+    Body = new V1ModelsCostRequest { Items = [new Item { ModelId = "some example string" }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1ModelsCostResponseEstimateCostBatch
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2056,6 +2925,8 @@ catch (ApiException<EstimateCostBatchError> ex)
 **OnSuccess**: <code>[V1ModelsCostResponseEstimateCostBatch](src/AicontentdropCom/Models/V1ModelsCostResponseEstimateCostBatch.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[EstimateCostBatchError](src/AicontentdropCom/Errors/EstimateCostBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1ModelsCostResponseEstimateCostBatch, EstimateCostBatchError&gt;&gt; EstimateCostBatchAsResult(EstimateCostBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2104,6 +2975,30 @@ catch (ApiException<EstimateModelCostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ModelsApi.EstimateModelCostAsResult(new EstimateModelCostRequest { Id = "kling_3_0" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1ModelsCostResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2122,6 +3017,8 @@ catch (ApiException<EstimateModelCostError> ex)
 **OnSuccess**: <code>[V1ModelsCostResponse](src/AicontentdropCom/Models/V1ModelsCostResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[EstimateModelCostError](src/AicontentdropCom/Errors/EstimateModelCostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1ModelsCostResponse, EstimateModelCostError&gt;&gt; EstimateModelCostAsResult(EstimateModelCostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2170,6 +3067,30 @@ catch (ApiException<ListModelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ModelsApi.ListModelsAsResult(new ListModelsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1ModelsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2188,6 +3109,8 @@ catch (ApiException<ListModelsError> ex)
 **OnSuccess**: <code>[V1ModelsResponse](src/AicontentdropCom/Models/V1ModelsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ListModelsError](src/AicontentdropCom/Errors/ListModelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1ModelsResponse, ListModelsError&gt;&gt; ListModelsAsResult(ListModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2236,6 +3159,30 @@ catch (ApiException<ListPlansError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ModelsApi.ListPlansAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Plans
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -2244,6 +3191,8 @@ catch (ApiException<ListPlansError> ex)
 **OnSuccess**: <code>[Plans](src/AicontentdropCom/Models/Plans.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ListPlansError](src/AicontentdropCom/Errors/ListPlansError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Plans, ListPlansError&gt;&gt; ListPlansAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2303,6 +3252,35 @@ catch (ApiException<GenerateImageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Generation.GenerateImageAsResult(new GenerateImageRequest
+{
+    XSandbox = XSandbox.True,
+    IdempotencyKey = "9f1c2b7e-0f2a-4e0b-9a1e-3c9f5d2b7a10",
+    Body = new V1GenerateImageRequest { Prompt = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenerationAccepted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetGenerationError(out var payload))
+    {
+        // TODO: Handle 'payload' of type GenerationError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2321,6 +3299,8 @@ catch (ApiException<GenerateImageError> ex)
 **OnSuccess**: <code>[GenerationAccepted](src/AicontentdropCom/Models/GenerationAccepted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[GenerateImageError](src/AicontentdropCom/Errors/GenerateImageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenerationAccepted, GenerateImageError&gt;&gt; GenerateImageAsResult(GenerateImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2376,6 +3356,35 @@ catch (ApiException<GenerateVideoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Generation.GenerateVideoAsResult(new GenerateVideoRequest
+{
+    XSandbox = XSandbox.True,
+    IdempotencyKey = "9f1c2b7e-0f2a-4e0b-9a1e-3c9f5d2b7a10",
+    Body = new V1GenerateVideoRequest { Prompt = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenerationAccepted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetGenerationError(out var payload))
+    {
+        // TODO: Handle 'payload' of type GenerationError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2394,6 +3403,8 @@ catch (ApiException<GenerateVideoError> ex)
 **OnSuccess**: <code>[GenerationAccepted](src/AicontentdropCom/Models/GenerationAccepted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[GenerateVideoError](src/AicontentdropCom/Errors/GenerateVideoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenerationAccepted, GenerateVideoError&gt;&gt; GenerateVideoAsResult(GenerateVideoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2442,6 +3453,30 @@ catch (ApiException<GetVideoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Generation.GetVideoAsResult(new GetVideoRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Video
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2460,6 +3495,8 @@ catch (ApiException<GetVideoError> ex)
 **OnSuccess**: <code>[Video](src/AicontentdropCom/Models/Video.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[GetVideoError](src/AicontentdropCom/Errors/GetVideoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Video, GetVideoError&gt;&gt; GetVideoAsResult(GetVideoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2508,6 +3545,30 @@ catch (ApiException<ListVideosError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Generation.ListVideosAsResult(new ListVideosRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1VideosResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2526,6 +3587,8 @@ catch (ApiException<ListVideosError> ex)
 **OnSuccess**: <code>[V1VideosResponse](src/AicontentdropCom/Models/V1VideosResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AicontentdropCom/Core/Exceptions/ApiException.cs)&lt;[ListVideosError](src/AicontentdropCom/Errors/ListVideosError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1VideosResponse, ListVideosError&gt;&gt; ListVideosAsResult(ListVideosRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

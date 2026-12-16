@@ -44,8 +44,9 @@ public record AgentRegistration
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("token_type")]
-    public string TokenType { get; } = "Bearer";
+    public string TokenType { get; private init; } = "Bearer";
 
     /// <summary>
     /// Seconds until expiry (86400).
@@ -63,8 +64,9 @@ public record AgentRegistration
     /// <summary>
     /// Read only. This token cannot spend credits.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("scope")]
-    public string Scope { get; } = "read";
+    public string Scope { get; private init; } = "read";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("claim_uri")]

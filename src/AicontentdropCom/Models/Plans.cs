@@ -10,11 +10,13 @@ namespace AicontentdropCom.Models;
 
 public record Plans
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "list";
+    public string Object { get; private init; } = "list";
 
+    [JsonInclude]
     [JsonPropertyName("currency")]
-    public string Currency { get; } = "usd";
+    public string Currency { get; private init; } = "usd";
 
     /// <summary>
     /// Post-deduct: credits are charged only when a generation succeeds, so there is no refund path.

@@ -18,8 +18,9 @@ public record AgentTokenClaim
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("token_type")]
-    public string TokenType { get; } = "Bearer";
+    public string TokenType { get; private init; } = "Bearer";
 
     [JsonPropertyName("expires_in")]
     public required int ExpiresIn { get; init; }
@@ -28,8 +29,9 @@ public record AgentTokenClaim
     [JsonPropertyName("expires_at")]
     public int? ExpiresAt { get; init; }
 
+    [JsonInclude]
     [JsonPropertyName("scope")]
-    public string Scope { get; } = "read";
+    public string Scope { get; private init; } = "read";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("documentation")]

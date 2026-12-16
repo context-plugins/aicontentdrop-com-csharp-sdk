@@ -15,8 +15,9 @@ public record AgentSkill
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("type")]
-    public string Type { get; } = "skill-md";
+    public string Type { get; private init; } = "skill-md";
 
     [JsonPropertyName("description")]
     public required string Description

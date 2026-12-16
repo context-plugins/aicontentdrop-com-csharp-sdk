@@ -13,8 +13,9 @@ namespace AicontentdropCom.Models;
 /// </summary>
 public record SignupInitiated
 {
+    [JsonInclude]
     [JsonPropertyName("status")]
-    public string Status { get; } = "human_action_required";
+    public string Status { get; private init; } = "human_action_required";
 
     [JsonPropertyName("email")]
     [Format(FormatKind.Email)]

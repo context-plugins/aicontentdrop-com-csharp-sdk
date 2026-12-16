@@ -22,6 +22,7 @@ public record ReferenceRights
     /// <summary>
     /// Must be true: the caller confirms the basis.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("confirmed")]
-    public bool Confirmed { get; } = true;
+    public bool Confirmed { get; private init; } = true;
 }

@@ -58,6 +58,32 @@ public sealed class Account
             cancellationToken);
 
     /// <summary>
+    /// Exchange client credentials for a fresh token
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentTokenClaim"/> of <see cref="ClaimAgentTokenError"/> instance.</returns>
+    /// <remarks>
+    /// Trade the client_id and client_secret from registration for a new 24-hour read-scoped bearer token. Use this when a token expires rather than registering again.
+    /// </remarks>
+    public Task<ApiResult<AgentTokenClaim, ClaimAgentTokenError>> ClaimAgentTokenAsResult(ClaimAgentTokenRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/agent/auth/claim"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AgentTokenClaim>(),
+            ClaimAgentTokenError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Account and credit balance
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -70,6 +96,30 @@ public sealed class Account
     public Task<V1MeResponse> GetAccount(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/me"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1MeResponse>(),
+            GetAccountError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Account and credit balance
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1MeResponse"/> of <see cref="GetAccountError"/> instance.</returns>
+    /// <remarks>
+    /// Identity, plan, and remaining credits for the account that owns the API key, plus the key's own name, scopes, and optional daily credit ceiling. The first call every integration should make — it verifies the key and tells you how much budget is available.
+    /// </remarks>
+    public Task<ApiResult<V1MeResponse, GetAccountError>> GetAccountAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/me"),
             [],
             [],
@@ -110,6 +160,32 @@ public sealed class Account
             cancellationToken);
 
     /// <summary>
+    /// Register an agent for a read-scoped token
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentRegistration"/> of <see cref="RegisterAgentError"/> instance.</returns>
+    /// <remarks>
+    /// Self-registration for unattended agents (WorkOS auth.md <c>agent_auth</c>, identity type <c>anonymous</c>). Returns a client_id/client_secret and an immediately usable read-scoped bearer token. The token only raises rate limits on the public read surface — it cannot generate, spend credits, or read an account. Generation needs an <c>acd_live_</c> key created by a signed-in human.
+    /// </remarks>
+    public Task<ApiResult<AgentRegistration, RegisterAgentError>> RegisterAgentAsResult(RegisterAgentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/agent/auth/register"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AgentRegistration>(),
+            RegisterAgentError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Revoke an agent token
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +200,32 @@ public sealed class Account
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/agent/auth/revoke"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AgentAuthRevokeResponse>(),
+            RevokeAgentTokenError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Revoke an agent token
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AgentAuthRevokeResponse"/> of <see cref="RevokeAgentTokenError"/> instance.</returns>
+    /// <remarks>
+    /// Invalidate a read-scoped agent token immediately. Per RFC 7009, revoking an already-invalid token is a success, not an error.
+    /// </remarks>
+    public Task<ApiResult<AgentAuthRevokeResponse, RevokeAgentTokenError>> RevokeAgentTokenAsResult(RevokeAgentTokenRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/agent/auth/revoke"),
             [],
             [],

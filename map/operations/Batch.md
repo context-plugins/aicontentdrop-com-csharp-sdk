@@ -11,6 +11,7 @@ Accessor: `client.Batch` · Source: `src/AicontentdropCom/Api/Batch.cs` · 1 ope
 - **Signature**: `RunBatch(RunBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `V1BatchResponse`
+- **Result**: `Task<ApiResult<V1BatchResponse, RunBatchError>> RunBatchAsResult(RunBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RunBatchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

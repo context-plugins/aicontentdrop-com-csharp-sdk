@@ -10,8 +10,9 @@ namespace AicontentdropCom.Models;
 
 public record Proposal
 {
+    [JsonInclude]
     [JsonPropertyName("source")]
-    public string Source { get; } = "url";
+    public string Source { get; private init; } = "url";
 
     [JsonPropertyName("url")]
     [Format(FormatKind.Uri)]

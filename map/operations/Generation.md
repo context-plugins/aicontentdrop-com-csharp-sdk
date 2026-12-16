@@ -13,6 +13,7 @@ Accessor: `client.Generation` · Source: `src/AicontentdropCom/Api/Generation.cs
   - required: `Body`
 - **Query params (wire ← C#)**: `sandbox` ← `Sandbox`
 - **Returns**: `GenerationAccepted`
+- **Result**: `Task<ApiResult<GenerationAccepted, GenerateImageError>> GenerateImageAsResult(GenerateImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GenerateImageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetGenerationError([NotNullWhen(true)] out GenerationError? value)` [400, 402, 409] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Generation` · Source: `src/AicontentdropCom/Api/Generation.cs
   - required: `Body`
 - **Query params (wire ← C#)**: `sandbox` ← `Sandbox`
 - **Returns**: `GenerationAccepted`
+- **Result**: `Task<ApiResult<GenerationAccepted, GenerateVideoError>> GenerateVideoAsResult(GenerateVideoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GenerateVideoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetGenerationError([NotNullWhen(true)] out GenerationError? value)` [400, 402, 409] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Generation` · Source: `src/AicontentdropCom/Api/Generation.cs
 - **Signature**: `GetVideo(GetVideoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Video`
+- **Result**: `Task<ApiResult<Video, GetVideoError>> GetVideoAsResult(GetVideoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetVideoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +73,7 @@ Accessor: `client.Generation` · Source: `src/AicontentdropCom/Api/Generation.cs
 - **Signature**: `ListVideos(ListVideosRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`, `offset` ← `Offset`
 - **Returns**: `V1VideosResponse`
+- **Result**: `Task<ApiResult<V1VideosResponse, ListVideosError>> ListVideosAsResult(ListVideosRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListVideosError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

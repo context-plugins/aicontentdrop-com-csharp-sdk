@@ -21,8 +21,9 @@ public record Access
     /// <summary>
     /// The lowest plan that may start drops.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("required")]
-    public string Required { get; } = "professional";
+    public string Required { get; private init; } = "professional";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

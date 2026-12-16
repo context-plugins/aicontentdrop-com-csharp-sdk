@@ -11,6 +11,7 @@ Accessor: `client.AuthenticationApi` · Source: `src/AicontentdropCom/Api/Authen
 - **Signature**: `InitiateSignup(InitiateSignupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `SignupInitiated`
+- **Result**: `Task<ApiResult<SignupInitiated, InitiateSignupError>> InitiateSignupAsResult(InitiateSignupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InitiateSignupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429, 500, 502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

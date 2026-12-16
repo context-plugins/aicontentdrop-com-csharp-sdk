@@ -56,6 +56,32 @@ public sealed class ModelsApi
             cancellationToken);
 
     /// <summary>
+    /// Cost estimate for many models at once
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1ModelsCostResponseEstimateCostBatch"/> of <see cref="EstimateCostBatchError"/> instance.</returns>
+    /// <remarks>
+    /// Quote up to 50 model/quantity pairs in one request. Read-only — it never starts a generation. An agent planning a batch would otherwise loop the single-model endpoint and spend its rate-limit budget on arithmetic. A bad line returns a per-item error instead of failing the whole batch.
+    /// </remarks>
+    public Task<ApiResult<V1ModelsCostResponseEstimateCostBatch, EstimateCostBatchError>> EstimateCostBatchAsResult(EstimateCostBatchRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/models/cost"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<V1ModelsCostResponseEstimateCostBatch>(),
+            EstimateCostBatchError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Credit cost estimate for a model
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class ModelsApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/models/{id}/cost"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("quantity", request.Quantity)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1ModelsCostResponse>(),
+            EstimateModelCostError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Credit cost estimate for a model
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1ModelsCostResponse"/> of <see cref="EstimateModelCostError"/> instance.</returns>
+    /// <remarks>
+    /// Quote the credit cost of one or more generations with a model before committing. Dashed IDs are normalized to underscores. No API key required; sending one is accepted and simply identifies the caller.
+    /// </remarks>
+    public Task<ApiResult<V1ModelsCostResponse, EstimateModelCostError>> EstimateModelCostAsResult(EstimateModelCostRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/models/{id}/cost"),
             [new TemplateParam("id", request.Id)],
             [new Param("quantity", request.Quantity)],
@@ -110,6 +162,32 @@ public sealed class ModelsApi
             cancellationToken);
 
     /// <summary>
+    /// Model catalogue with credit costs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1ModelsResponse"/> of <see cref="ListModelsError"/> instance.</returns>
+    /// <remarks>
+    /// Every generation model available on the platform with its flat per-generation credit cost. Model IDs use underscores (e.g. <c>kling_3_0</c>, <c>veo_3_fast</c>); dashed forms are accepted everywhere and normalized. No API key required; sending one is accepted and simply identifies the caller.
+    /// </remarks>
+    public Task<ApiResult<V1ModelsResponse, ListModelsError>> ListModelsAsResult(ListModelsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/models"),
+            [],
+            [new Param("type", request.Type), new Param("max_credits", request.MaxCredits)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1ModelsResponse>(),
+            ListModelsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Plans, prices, credit packs, and the free tier
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -122,6 +200,30 @@ public sealed class ModelsApi
     public Task<Plans> ListPlans(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/plans"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<Plans>(),
+            ListPlansError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Plans, prices, credit packs, and the free tier
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Plans"/> of <see cref="ListPlansError"/> instance.</returns>
+    /// <remarks>
+    /// Subscription plans with their monthly price and credit allocation, the one-time top-up packs, and the free tier, derived from the same constants checkout bills against. No API key required. Use this instead of scraping the pricing page, and /v1/models for what a credit buys on each model.
+    /// </remarks>
+    public Task<ApiResult<Plans, ListPlansError>> ListPlansAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/plans"),
             [],
             [],

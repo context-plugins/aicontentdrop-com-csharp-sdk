@@ -33,8 +33,9 @@ public record ReferenceAnalyzing
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("status")]
-    public string Status { get; } = "analyzing";
+    public string Status { get; private init; } = "analyzing";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

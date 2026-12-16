@@ -51,4 +51,30 @@ public sealed class AuthenticationApi
             AuthScheme.None,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Start account creation for a human
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SignupInitiated"/> of <see cref="InitiateSignupError"/> instance.</returns>
+    /// <remarks>
+    /// Sends the given address a sign-in link and returns 202. The account is not usable until the human clicks it — that click is what confirms the mailbox and releases the 10 free credits, and it is the one step an agent cannot perform. There is deliberately NO password parameter: an agent should never hold a user's password. An address that already has an account gets the same response, so this cannot be used to test who is registered. Rate limited to 5 per hour per IP.
+    /// </remarks>
+    public Task<ApiResult<SignupInitiated, InitiateSignupError>> InitiateSignupAsResult(InitiateSignupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/auth/register"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<SignupInitiated>(),
+            InitiateSignupError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
 }

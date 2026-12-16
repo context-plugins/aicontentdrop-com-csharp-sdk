@@ -12,6 +12,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `ActOnDropArtifact(ActOnDropArtifactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `ActionId`, `Body`
 - **Returns**: `DropActionTaken`
+- **Result**: `Task<ApiResult<DropActionTaken, ActOnDropArtifactError>> ActOnDropArtifactAsResult(ActOnDropArtifactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ActOnDropArtifactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 403, 409, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `AnalyzeReference(AnalyzeReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `File`
 - **Returns**: `ReferenceReady`
+- **Result**: `Task<ApiResult<ReferenceReady, AnalyzeReferenceError>> AnalyzeReferenceAsResult(AnalyzeReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AnalyzeReferenceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV1EngineAnalyzeResponse([NotNullWhen(true)] out V1EngineAnalyzeResponse? value)` [400] · `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetReferenceError([NotNullWhen(true)] out ReferenceError? value)` [403, 408, 413, 415, 503] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetV1EngineAnalyzeResponseAnalyzeReference([NotNullWhen(true)] out V1EngineAnalyzeResponseAnalyzeReference? value)` [429] · `TryGetDropError([NotNullWhen(true)] out DropError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `AnswerDrop(AnswerDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `DropRunEnvelope`
+- **Result**: `Task<ApiResult<DropRunEnvelope, AnswerDropError>> AnswerDropAsResult(AnswerDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AnswerDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 403, 409, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `ApproveDropSpend(ApproveDropSpendRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `DropApproved`
+- **Result**: `Task<ApiResult<DropApproved, ApproveDropSpendError>> ApproveDropSpendAsResult(ApproveDropSpendRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ApproveDropSpendError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 403, 409, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,6 +94,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `AskDrop(AskDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DropTurn`
+- **Result**: `Task<ApiResult<DropTurn, AskDropError>> AskDropAsResult(AskDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AskDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 402, 403, 409, 500, 503] · `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetV1EngineChatResponse([NotNullWhen(true)] out V1EngineChatResponse? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +115,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `CreateReference(CreateReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `File`
 - **Returns**: `ReferenceReady`
+- **Result**: `Task<ApiResult<ReferenceReady, CreateReferenceError>> CreateReferenceAsResult(CreateReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReferenceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV1EngineReferencesResponse([NotNullWhen(true)] out V1EngineReferencesResponse? value)` [400] · `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetReferenceError([NotNullWhen(true)] out ReferenceError? value)` [403, 408, 413, 415, 503] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetV1EngineReferencesResponseCreateReference([NotNullWhen(true)] out V1EngineReferencesResponseCreateReference? value)` [429] · `TryGetDropError([NotNullWhen(true)] out DropError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +137,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `DeleteDrop(DeleteDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DropDeleted`
+- **Result**: `Task<ApiResult<DropDeleted, DeleteDropError>> DeleteDropAsResult(DeleteDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 409, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -149,6 +156,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `GetDrop(GetDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DropDetail`
+- **Result**: `Task<ApiResult<DropDetail, GetDropError>> GetDropAsResult(GetDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -167,6 +175,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `GetReference(GetReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ReferenceRead`
+- **Result**: `Task<ApiResult<ReferenceRead, GetReferenceError>> GetReferenceAsResult(GetReferenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetReferenceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -185,6 +194,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `InterjectDrop(InterjectDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `DropRunEnvelope`
+- **Result**: `Task<ApiResult<DropRunEnvelope, InterjectDropError>> InterjectDropAsResult(InterjectDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InterjectDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 403, 409, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -204,6 +214,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `ListDrops(ListDropsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `before` ← `Before`
 - **Returns**: `DropList`
+- **Result**: `Task<ApiResult<DropList, ListDropsError>> ListDropsAsResult(ListDropsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDropsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -221,6 +232,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListLanes(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DropLanes`
+- **Result**: `Task<ApiResult<DropLanes, ListLanesError>> ListLanesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLanesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -238,6 +250,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `ProposeDrop(ProposeDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DropProposal`
+- **Result**: `Task<ApiResult<DropProposal, ProposeDropError>> ProposeDropAsResult(ProposeDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ProposeDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 422, 500, 503] · `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetV1EngineRunsProposeResponse([NotNullWhen(true)] out V1EngineRunsProposeResponse? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -258,6 +271,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `SetReferenceClass(SetReferenceClassRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `DropRunEnvelope`
+- **Result**: `Task<ApiResult<DropRunEnvelope, SetReferenceClassError>> SetReferenceClassAsResult(SetReferenceClassRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SetReferenceClassError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 409, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetReferenceError([NotNullWhen(true)] out ReferenceError? value)` [403] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -278,6 +292,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `ShareDrop(ShareDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DropShare`
+- **Result**: `Task<ApiResult<DropShare, ShareDropError>> ShareDropAsResult(ShareDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ShareDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -296,6 +311,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `StartDrop(StartDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DropRunEnvelope`
+- **Result**: `Task<ApiResult<DropRunEnvelope, StartDropError>> StartDropAsResult(StartDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 402, 403, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetV1EngineRunsResponse([NotNullWhen(true)] out V1EngineRunsResponse? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -316,6 +332,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `StopDrop(StopDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DropRunEnvelope`
+- **Result**: `Task<ApiResult<DropRunEnvelope, StopDropError>> StopDropAsResult(StopDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 500, 503] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -334,6 +351,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `UnshareDrop(UnshareDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `DropDeleted`
+- **Result**: `Task<ApiResult<DropDeleted, UnshareDropError>> UnshareDropAsResult(UnshareDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnshareDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -352,6 +370,7 @@ Accessor: `client.Drops` · Source: `src/AicontentdropCom/Api/Drops.cs` · 19 op
 - **Signature**: `UpdateDrop(UpdateDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `DropRunEnvelope`
+- **Result**: `Task<ApiResult<DropRunEnvelope, UpdateDropError>> UpdateDropAsResult(UpdateDropRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDropError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDropError([NotNullWhen(true)] out DropError? value)` [400, 403, 409, 500] · `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetDropNotFound([NotNullWhen(true)] out DropNotFound? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

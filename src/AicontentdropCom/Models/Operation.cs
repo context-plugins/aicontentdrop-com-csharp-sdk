@@ -16,8 +16,9 @@ public record Operation
     /// <summary>
     /// Only GET is accepted.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("method")]
-    public string Method { get; } = "GET";
+    public string Method { get; private init; } = "GET";
 
     /// <summary>
     /// A read path: /v1/models or /v1/models/{id}/cost, with an optional query string.

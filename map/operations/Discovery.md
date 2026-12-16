@@ -11,6 +11,7 @@ Accessor: `client.Discovery` · Source: `src/AicontentdropCom/Api/Discovery.cs` 
 - **Signature**: `AskNaturalLanguage(AskNaturalLanguageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `AskResponse`
+- **Result**: `Task<ApiResult<AskResponse, AskNaturalLanguageError>> AskNaturalLanguageAsResult(AskNaturalLanguageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AskNaturalLanguageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Discovery` · Source: `src/AicontentdropCom/Api/Discovery.cs` 
   - required: `Query`
 - **Query params (wire ← C#)**: `query` ← `Query`
 - **Returns**: `AskResponse`
+- **Result**: `Task<ApiResult<AskResponse, AskNaturalLanguageGetError>> AskNaturalLanguageGetAsResult(AskNaturalLanguageGetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AskNaturalLanguageGetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.Discovery` · Source: `src/AicontentdropCom/Api/Discovery.cs` 
 
 - **Signature**: `GetAgentSkillsIndex(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AgentSkillsIndex`
+- **Result**: `Task<ApiResult<AgentSkillsIndex, GetAgentSkillsIndexError>> GetAgentSkillsIndexAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAgentSkillsIndexError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +58,7 @@ Accessor: `client.Discovery` · Source: `src/AicontentdropCom/Api/Discovery.cs` 
 
 - **Signature**: `GetApiIndex(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `V1Response`
+- **Result**: `Task<ApiResult<V1Response, GetApiIndexError>> GetApiIndexAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetApiIndexError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
